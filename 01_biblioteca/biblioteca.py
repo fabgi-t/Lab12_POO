@@ -30,3 +30,22 @@ class biblioteca:
             if libro.titulo == titulo:
                 return libro
         return None
+
+    def listar_disponibles(self, libro):
+        disponibles = []
+        for libro in self.libros:
+            if libro._disponible == True:
+                disponibles.append(libro)
+        return disponibles
+                
+    def prestar_por_titulo(self, titulo):
+        for libro in self.libros:
+            if libro.titulo == titulo:
+                if libro._disponible == True:
+                    libro._disponible == False
+                    return True
+                else:
+                    return False
+        return None 
+        
+

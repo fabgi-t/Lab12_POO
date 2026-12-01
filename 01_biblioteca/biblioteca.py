@@ -39,13 +39,11 @@ class biblioteca:
         return disponibles
                 
     def prestar_por_titulo(self, titulo):
-        for libro in self.libros:
-            if libro.titulo == titulo:
-                if libro._disponible == True:
-                    libro._disponible == False
-                    return True
-                else:
-                    return False
-        return None 
+        libro = self.buscar_por_titulo(titulo)
+        if libro is None:
+            return False
+        if libro.prestar() == True:
+            return True
+        return False
         
 

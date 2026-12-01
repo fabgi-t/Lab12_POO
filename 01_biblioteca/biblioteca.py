@@ -42,8 +42,6 @@ class biblioteca:
         libro = self.buscar_por_titulo(titulo)
         if libro is None:
             return False
-        if libro.prestar() == True:
-            return True
-        return False
+        return libro.prestar()
         
 

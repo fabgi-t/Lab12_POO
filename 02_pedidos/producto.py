@@ -1,5 +1,7 @@
-class producto:
-    def __init__(self, nombre, precio > 0):
+class Producto:
+    def __init__(self, nombre, precio):
+        if precio <= 0:
+            raise ValueError("El precio debe ser mayor a 0")
         self.nombre = nombre
         self.precio = precio
 
